@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA DETAIL — Детейлинг автомобилей</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #c8ff00;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            margin-left: 30px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c8ff00;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+            background:
+                linear-gradient(90deg, #0a0a0a 30%, #0a0a0a88),
+                url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80")
+                center / cover;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            color: #c8ff00;
+            letter-spacing: 4px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 7vw, 85px);
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            color: #c8ff00;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 16px 30px;
+            background: #c8ff00;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #fff;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: #888;
+            margin-bottom: 50px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: #151515;
+            padding: 35px;
+            border: 1px solid #252525;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #c8ff00;
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .price {
+            color: #c8ff00;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .about {
+            background: #141414;
+        }
+
+        .about-content {
+            max-width: 750px;
+        }
+
+        .about-content p {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 17px;
+            margin-top: 20px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #888;
+            margin: 20px 0 35px;
+        }
+
+        footer {
+            padding: 30px 8%;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #222;
+        }
+
+#booking-form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#booking-form input,
+#booking-form select {
+    padding: 16px;
+    background: #151515;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#booking-form input:focus,
+#booking-form select:focus {
+    outline: none;
+    border-color: #c8ff00;
+}
+
+#booking-form button {
+    cursor: pointer;
+}
+
+#form-message {
+    color: #c8ff00;
+}
+
+        @media (max-width: 900px) {
+            .services {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 70vh;
+                padding: 50px 6%;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<script>
+    const form = document.getElementById("booking-form");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const service = document.getElementById("service").value;
+
+        const message = document.getElementById("form-message");
+
+        message.textContent =
+            "Спасибо, " + name +
+            "! Заявка на услугу «" + service +
+            "» оформлена в демонстрационном режиме.";
+
+        form.reset();
+    });
+</script>
+
+<body>
+
+    <header>
+        <div class="logo">NOVA <span>DETAIL</span></div>
+
+        <nav>
+            <a href="#services">Услуги</a>
+            <a href="#about">О нас</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="hero-content">
+                <div class="tag">ПРЕМИАЛЬНЫЙ АВТОДЕТЕЙЛИНГ</div>
+
+                <h1>
+                    ТВОЙ АВТОМОБИЛЬ.<br>
+                    <span>НАШЕ ИСКУССТВО.</span>
+                </h1>
+
+                <p>
+                    Профессиональный уход за автомобилем.
+                    Идеальный блеск, защита кузова
+                    и внимание к каждой детали.
+                </p>
+
+                <a href="#services" class="button">
+                    НАШИ УСЛУГИ →
+                </a>
+            </div>
+        </div>
+
+        <section id="services">
+            <h2 class="section-title">НАШИ УСЛУГИ</h2>
+
+            <p class="section-subtitle">
+                Профессиональный уход для вашего автомобиля
+            </p>
+
+            <div class="services">
+
+                <div class="service-card">
+                    <h3>Детейлинг-мойка</h3>
+
+                    <p>
+                        Бережная очистка кузова,
+                        колёс и труднодоступных мест.
+                    </p>
+
+                    <div class="price">от 3 000 ₽</div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Полировка кузова</h3>
+
+                    <p>
+                        Удаление мелких дефектов
+                        и восстановление блеска.
+                    </p>
+
+                    <div class="price">от 8 000 ₽</div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Защитное покрытие</h3>
+
+                    <p>
+                        Защита лакокрасочного покрытия
+                        от внешних воздействий.
+                    </p>
+
+                    <div class="price">от 12 000 ₽</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="about-content">
+                <h2 class="section-title">
+                    ВНИМАНИЕ К КАЖДОЙ ДЕТАЛИ
+                </h2>
+
+                <p>
+                    NOVA DETAIL — демонстрационный проект
+                    современного детейлинг-центра.
+                    Мы показываем, как можно представить
+                    услуги автомобильного бизнеса
+                    с помощью стильного и удобного сайта.
+                </p>
+            </div>
+        </section>
+
+        
+<section id="contact" class="contact">
+    <h2 class="section-title">ЗАПИШИСЬ НА ДЕТЕЙЛИНГ</h2>
+
+    <p>Оставь заявку, и мы свяжемся с тобой.</p>
+
+    <form id="booking-form">
+        <input
+            type="text"
+            id="name"
+            placeholder="Твоё имя"
+            required
+        >
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Номер телефона"
+            required
+        >
+
+        <select id="service" required>
+            <option value="">Выбери услугу</option>
+            <option>Детейлинг-мойка</option>
+            <option>Полировка кузова</option>
+            <option>Защитное покрытие</option>
+        </select>
+
+        <button type="submit" class="button">
+            ОТПРАВИТЬ ЗАЯВКУ →
+        </button>
+
+        <p id="form-message"></p>
+    </form>
+</section>
+
+    </main>
+
+    <footer>
+        © 2026 NOVA DETAIL. Демонстрационный сайт.
+    </footer>
+
+</body>
+</html>
